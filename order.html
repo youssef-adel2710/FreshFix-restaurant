@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="img/logo.png">
+    <title>Order - FreshFix food</title>
+</head>
+
+<body>
+
+    <header class="l-header" id="header">
+        <nav class="nav bd-container">
+            <a href="index.html" class="nav__logo">FreshFix</a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html#home" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="index.html#about" class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="index.html#services" class="nav__link">Services</a></li>
+                    <li class="nav__item"><a href="index.html#menu" class="nav__link">Menu</a></li>
+                    <li class="nav__item"><a href="index.html#contact" class="nav__link">Contact us</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="l-main">
+        <!--========== ORDER SECTION ==========-->
+        <section class="section bd-container">
+            <a href="index.html" class="back-link">
+                <i class='bx bx-arrow-back'></i> Back to Menu
+            </a>
+
+            <div class="bd-grid">
+                <div>
+                    <span class="section-subtitle">Order Now</span>
+                    <h2 class="section-title">Place Your Order</h2>
+                    <p style="text-align: center; margin-bottom: var(--mb-4);">Fill in your details below to place your fresh salad order</p>
+
+                    <form class="order-form" onsubmit="handleOrder(event)">
+                        <!-- Personal Information -->
+                        <h3 style="color: var(--title-color); margin-bottom: var(--mb-3);">Personal Information</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email">
+                            </div>
+                        </div>
+
+                        <!-- Delivery Information -->
+                        <h3 style="color: var(--title-color); margin-bottom: var(--mb-3); margin-top: var(--mb-4);">Delivery Information</h3>
+
+                        <div class="form-group">
+                            <label for="address">Delivery Address</label>
+                            <textarea id="address" name="address" required placeholder="Enter your complete address including street, building number, floor, and apartment"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <select id="city" name="city" required>
+                                    <option value="">Select City</option>
+                                    <option value="Cairo">Cairo</option>
+                                    <option value="Giza">Giza</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryTime">Preferred Delivery Time</label>
+                                <select id="deliveryTime" name="deliveryTime">
+                                    <option value="">Select Time</option>
+                                    <option value="12:00-14:00">12:00 PM - 2:00 PM</option>
+                                    <option value="14:00-16:00">2:00 PM - 4:00 PM</option>
+                                    <option value="16:00-18:00">4:00 PM - 6:00 PM</option>
+                                    <option value="18:00-20:00">6:00 PM - 8:00 PM</option>
+                                    <option value="20:00-22:00">8:00 PM - 10:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Order Information -->
+                        <h3 style="color: var(--title-color); margin-bottom: var(--mb-3); margin-top: var(--mb-4);">Order Details</h3>
+
+                        <div class="form-group">
+                            <label for="foodItem">Select Your Salad</label>
+                            <select id="foodItem" name="foodItem" required onchange="updatePrice()">
+                                <option value="">Choose a salad</option>
+                                <option value="Grilled Chicken Salad|190">Grilled Chicken Salad - EGP 190</option>
+                                <option value="Chicken Avocado Salad|110">Chicken Avocado Salad - EGP 110</option>
+                                <option value="Cheese Cranberry Salad|95">Cheese Cranberry Salad - EGP 95</option>
+                                <option value="Quinoa Chickpea Salad|85">Quinoa Chickpea Salad - EGP 85</option>
+                                <option value="Tuna Avocado Salad|120">Tuna Avocado Salad - EGP 120</option>
+                                <option value="Greek Salad|100">Greek Salad - EGP 100</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" name="quantity" min="1" max="10" value="1" required onchange="updatePrice()">
+                            </div>
+                            <div class="form-group">
+                                <label for="size">Size</label>
+                                <select id="size" name="size" onchange="updatePrice()">
+                                    <option value="Regular|0">Regular</option>
+                                    <option value="Large|25">Large (+EGP 25)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialInstructions">Special Instructions</label>
+                            <textarea id="specialInstructions" name="specialInstructions" placeholder="Any special requests or dietary requirements?"></textarea>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="order-summary">
+                            <h3 style="color: var(--title-color); margin-bottom: var(--mb-2);">Order Summary</h3>
+                            <div class="summary-item">
+                                <span>Item:</span>
+                                <span id="summaryItem">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Quantity:</span>
+                                <span id="summaryQuantity">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Size:</span>
+                                <span id="summarySize">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Delivery:</span>
+                                <span>EGP 30</span>
+                            </div>
+                            <div class="summary-item summary-total">
+                                <span>Total:</span>
+                                <span id="totalPrice">EGP 0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="button" style="width: 100%; justify-content: center; display: flex; align-items: center;">
+                            <i class='bx bx-cart-alt' style="margin-right: 0.5rem;"></i>
+                            Place Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--========== FOOTER ==========-->
+    <footer class="footer section bd-container">
+        <div class="footer__container bd-grid">
+            <div class="footer__content">
+                <a href="index.html" class="footer__logo">FreshFix Food</a>
+                <span class="footer__description">We cook the best FreshFix food</span>
+                <div>
+                    <a href="#" class="footer__social"><i class='bx bxl-facebook'></i></a>
+                    <a href="#" class="footer__social"><i class='bx bxl-instagram'></i></a>
+                </div>
+            </div>
+
+            <div class="footer__content">
+                <h3 class="footer__title">Information</h3>
+                <ul>
+                    <li><a href="#" class="footer__link">Event</a></li>
+                    <li><a href="index.html#contact" class="footer__link">Contact us</a></li>
+                    <li><a href="#" class="footer__link">Privacy policy</a></li>
+                    <li><a href="#" class="footer__link">Terms of services</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__content">
+                <h3 class="footer__title">Address</h3>
+                <ul>
+                    <li>Egypt - Cairo</li>
+                    <li>Maadi - 77 street</li>
+                    <li>0120 000 000</li>
+                    <li>FreshFix@email.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="footer__copy">&#169; 2025 Modern Academy. All right reserved</p>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="js/main.js"></script>
+    <script>
+    </script>
+</body>
+
+</html>
